@@ -1,7 +1,7 @@
 # ──────────────────────────────────────────────────────────────
 # Stage 1 – build
 # ──────────────────────────────────────────────────────────────
-FROM mcr.microsoft.com/dotnet/sdk:11.0.100 AS build
+FROM mcr.microsoft.com/dotnet/sdk:11.0.101 AS build
 WORKDIR /src
 
 # Copy solution and project files first for layer-cached restore
@@ -23,7 +23,7 @@ RUN dotnet publish apps/orchestrator-api/OpenAgents.OrchestratorApi.csproj \
 # ──────────────────────────────────────────────────────────────
 # Stage 2 – runtime
 # ──────────────────────────────────────────────────────────────
-FROM mcr.microsoft.com/dotnet/aspnet:11.0.0 AS runtime
+FROM mcr.microsoft.com/dotnet/aspnet:11.0.1 AS runtime
 WORKDIR /app
 
 RUN apt-get update \
